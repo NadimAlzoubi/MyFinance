@@ -48,8 +48,8 @@ Designed with a calm and refined UI, MyFinance focuses on clarity, comfort, and 
 ## 🚀 Installation
 
 ```bash
-git clone expenses-tracker
-cd expenses-tracker
+git clone https://github.com/NadimAlzoubi/MyFinance.git
+cd MyFinance
 cp .env.example .env
 composer install
 npm install

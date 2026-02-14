@@ -1,0 +1,1 @@
+import{_ as o}from"./_plugin-vue_export-helper-DlAUqK2U.js";import{g as e,o as c}from"./app-BBRpXLpK.js";const r={},t={src:"/images/logo.png",alt:"App Logo",draggable:"false"};function s(a,n){return c(),e("img",t)}const g=o(r,[["render",s]]);export{g as A};

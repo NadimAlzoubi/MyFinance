@@ -12,6 +12,7 @@ class Expense extends Model
 
     protected $fillable = [
         'user_id',
+        'wallet_id',
         'category_id',
         'amount',
         'note',
@@ -28,6 +29,11 @@ class Expense extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function wallet()
+    {
+        return $this->belongsTo(Wallet::class);
     }
 
     public function category()

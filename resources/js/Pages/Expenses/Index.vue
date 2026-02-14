@@ -13,6 +13,7 @@ import Pagination from "@/Components/Pagination.vue";
 const props = defineProps({
     expenses: Object,
     categories: Array,
+    wallets: Array,
     filters: Object,
 });
 
@@ -22,6 +23,7 @@ const isEditing = ref(false);
 const form = useForm({
     id: null,
     amount: "",
+    wallet_id: "",
     category_id: "",
     note: "",
     spent_at: format(new Date(), "yyyy-MM-dd"),
@@ -31,6 +33,7 @@ const filtersForm = ref({
     from_date: props.filters.from_date || "",
     to_date: props.filters.to_date || "",
     category_id: props.filters.category_id || "",
+    wallet_id: props.filters.wallet_id || "",
 });
 
 watch(
@@ -55,6 +58,7 @@ const editExpense = (expense) => {
     isEditing.value = true;
     form.id = expense.id;
     form.amount = expense.amount;
+    form.wallet_id = expense.wallet_id;
     form.category_id = expense.category_id;
     form.note = expense.note;
     form.spent_at = new Date(expense.spent_at).toISOString().slice(0, 10);
@@ -93,7 +97,7 @@ const deleteExpense = (id) => {
         <div class="py-12">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
                 <div class="bg-white p-4 rounded-lg shadow-sm mb-6">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                         <div>
                             <InputLabel for="from_date" value="From" />
                             <TextInput
@@ -129,6 +133,23 @@ const deleteExpense = (id) => {
                                 </option>
                             </select>
                         </div>
+                        <div>
+                            <InputLabel for="wallet_id" value="Wallet" />
+                            <select
+                                id="wallet_id"
+                                v-model="filtersForm.wallet_id"
+                                class="w-full mt-1 border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                            >
+                                <option value="">All</option>
+                                <option
+                                    v-for="wallet in wallets"
+                                    :key="wallet.id"
+                                    :value="wallet.id"
+                                >
+                                    {{ wallet.name }}
+                                </option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 
@@ -150,6 +171,11 @@ const deleteExpense = (id) => {
                                     class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
                                 >
                                     Category
+                                </th>
+                                <th
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                                >
+                                    Wallet
                                 </th>
                                 <th
                                     class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
@@ -194,6 +220,9 @@ const deleteExpense = (id) => {
                                     >
                                         {{ expense.category.name }}
                                     </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="text-sm text-gray-900">{{ expense.wallet ? expense.wallet.name : '-' }}</span>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     ${{ expense.amount }}
@@ -291,6 +320,28 @@ const deleteExpense = (id) => {
                         />
                         <InputError
                             :message="form.errors.spent_at"
+                            class="mt-2"
+                        />
+                    </div>
+                    <div>
+                        <InputLabel for="wallet" value="Wallet" />
+                        <select
+                            id="wallet"
+                            v-model="form.wallet_id"
+                            class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
+                            required
+                        >
+                            <option disabled value="">Select a wallet</option>
+                            <option
+                                v-for="wallet in wallets"
+                                :key="wallet.id"
+                                :value="wallet.id"
+                            >
+                                {{ wallet.name }} ({{ wallet.type }})
+                            </option>
+                        </select>
+                        <InputError
+                            :message="form.errors.wallet_id"
                             class="mt-2"
                         />
                     </div>

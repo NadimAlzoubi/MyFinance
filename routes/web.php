@@ -27,6 +27,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::resource('categories', CategoryController::class)->except(['show', 'edit', 'create']);
     Route::resource('expenses', ExpenseController::class)->except(['show', 'edit', 'create']);
+    Route::resource('wallets', \App\Http\Controllers\WalletController::class)->except(['show', 'edit', 'create']);
     
     Route::get('/reports/monthly', [ReportController::class, 'index'])->name('reports.monthly.index');
     Route::get('/reports/monthly/export', [ReportController::class, 'export'])->name('reports.monthly.export');

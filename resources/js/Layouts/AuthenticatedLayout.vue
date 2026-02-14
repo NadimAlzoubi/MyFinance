@@ -60,6 +60,14 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Reports
                                 </NavLink>
+                                <NavLink
+                                    :href="route('wallets.index')"
+                                    :active="
+                                        route().current('wallets.index')
+                                    "
+                                >
+                                    Wallets
+                                </NavLink>
                             </div>
                         </div>
 
@@ -186,6 +194,12 @@ const showingNavigationDropdown = ref(false);
                             :active="route().current('reports.monthly.index')"
                         >
                             Reports
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink
+                            :href="route('wallets.index')"
+                            :active="route().current('wallets.index')"
+                        >
+                            Wallets
                         </ResponsiveNavLink>
                     </div>
 

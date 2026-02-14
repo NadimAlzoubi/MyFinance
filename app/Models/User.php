@@ -55,4 +55,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(\App\Models\Category::class);
     }
+
+    public function wallets()
+    {
+        return $this->hasMany(\App\Models\Wallet::class);
+    }
 }
